@@ -54,3 +54,4 @@ def test_non_positive_serving_g(valid_chicken_data: dict, bad_serving: float) ->
     valid_chicken_data["serving_g"] = bad_serving
     with pytest.raises(ValueError, match="serving_g must be greater than 0"):
         Food(**valid_chicken_data)
+
