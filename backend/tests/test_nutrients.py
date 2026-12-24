@@ -51,3 +51,5 @@ def test_negative_nutrients(valid_chicken_nutrients: dict, nutrient_field: str):
     valid_chicken_nutrients[nutrient_field] = -0.1
     with pytest.raises(ValueError, match=f"{nutrient_field} cannot be negative"):
         Nutrients(**valid_chicken_nutrients)
+
+
