@@ -8,10 +8,6 @@ def amount_per_gram(serving_g: float, amount: float) -> float:
     return amount / serving_g
 
 
-def nutrition_for_portion(nutrition_per_gram: float, portion: float) -> float:
-    if portion < 0:
-        raise ValueError("portion size cannot be negative")
-    return nutrition_per_gram * portion
 
 def nutrients_for_portion(food: Food, portion:float) -> Nutrients:
     if portion < 0:

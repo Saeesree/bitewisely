@@ -1,6 +1,6 @@
 import pytest
 
-from bitewisely.nutrition import amount_per_gram, nutrition_for_portion
+from bitewisely.nutrition import amount_per_gram
 from bitewisely.food import Food
 from bitewisely.nutrients import Nutrients
 from bitewisely.nutrition import nutrients_for_portion
@@ -37,24 +37,6 @@ def test_zero_serving_raises_error():
         amount_per_gram(0, 240)
 
 
-def test_protein_for_portion():
-    result = nutrition_for_portion(0.23, 150)
-    assert result == pytest.approx(34.5)
-
-
-def test_zero_nutrition_for_portion():
-    result = nutrition_for_portion(0, 100)
-    assert result == pytest.approx(0)
-
-
-def test_nutrition_for_zero_portion():
-    result = nutrition_for_portion(0.23, 0)
-    assert result == pytest.approx(0)
-
-
-def test_nutrition_for_negative_portion():
-    with pytest.raises(ValueError, match="portion size cannot be negative"):
-        nutrition_for_portion(0.23, -100)
 
 def test_nutrients_for_portion(chicken_food:Food):
     chicken = nutrients_for_portion(chicken_food, 200)
