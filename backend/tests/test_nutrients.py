@@ -53,3 +53,31 @@ def test_negative_nutrients(valid_chicken_nutrients: dict, nutrient_field: str):
         Nutrients(**valid_chicken_nutrients)
 
 
+@pytest.fixture
+def olive_oil_nutrients() -> dict:
+    return {
+        "kcal": 8.84,
+        "protein_g": 0,
+        "carbs_g": 0,
+        "fat_g": 1,
+        "fiber_g": 0,
+        "sugar_g": 0,
+        "sodium_mg": 0.02,
+    }
+
+
+def test_meal_nutrients(
+    olive_oil_nutrients: dict, valid_chicken_nutrients: dict
+) -> None:
+    chicken = Nutrients(**valid_chicken_nutrients)
+    olive_oil = Nutrients(**olive_oil_nutrients)
+
+    total = chicken + olive_oil
+
+    assert total.kcal == pytest.approx(10.49)
+    assert total.protein_g == pytest.approx(0.23)
+    assert total.carbs_g == pytest.approx(0)
+    assert total.fat_g == pytest.approx(1.036)
+    assert total.fiber_g == pytest.approx(0)
+    assert total.sugar_g == pytest.approx(0)
+    assert total.sodium_mg == pytest.approx(0.76)
