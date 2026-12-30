@@ -1,6 +1,8 @@
 from dataclasses import fields
+
+from bitewisely.food import Food, MealItem
 from bitewisely.nutrients import Nutrients
-from bitewisely.food import Food
+
 
 def amount_per_gram(serving_g: float, amount: float) -> float:
     if serving_g <= 0:
@@ -8,11 +10,18 @@ def amount_per_gram(serving_g: float, amount: float) -> float:
     return amount / serving_g
 
 
-
-def nutrients_for_portion(food: Food, portion:float) -> Nutrients:
+def nutrients_for_portion(food: Food, portion: float) -> Nutrients:
     if portion < 0:
-        raise ValueError('portion size cannot be negative')
+        raise ValueError("portion size cannot be negative")
     portion_values = {
-        field.name: getattr(food.per_gram, field.name)*portion for field in fields(Nutrients)
+        field.name: getattr(food.per_gram, field.name) * portion
+        for field in fields(Nutrients)
     }
     return Nutrients(**portion_values)
+
+
+def meal_nutrients(items: list[MealItem]) -> Nutrients:
+    total = Nutrients(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
+    for item in items:
+        total = total + nutrients_for_portion(item.food, item.grams)
+    return total

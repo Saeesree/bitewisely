@@ -2,7 +2,7 @@ from dataclasses import FrozenInstanceError
 
 import pytest
 
-from bitewisely.food import Food
+from bitewisely.food import Food, MealItem
 from bitewisely.nutrients import Nutrients
 
 
@@ -55,3 +55,25 @@ def test_non_positive_serving_g(valid_chicken_data: dict, bad_serving: float) ->
     with pytest.raises(ValueError, match="serving_g must be greater than 0"):
         Food(**valid_chicken_data)
 
+
+def test_valid_meal_item(valid_chicken_data: Food) -> None:
+    chicken = Food(**valid_chicken_data)
+    item = MealItem(food=chicken, grams=170.0)
+    assert item.food == chicken
+    assert item.grams == 170
+
+
+def test_meal_item_is_frozen(valid_chicken_data: Food) -> None:
+    chicken = Food(**valid_chicken_data)
+    item = MealItem(food=chicken, grams=170.0)
+    with pytest.raises(FrozenInstanceError):
+        item.grams = 200.00
+
+
+@pytest.mark.parametrize("bad_grams", [0.0, -50.0])
+def test_meal_reject_non_positive_grams(
+    valid_chicken_data: dict, bad_grams: float
+) -> None:
+    chicken = Food(**valid_chicken_data)
+    with pytest.raises(ValueError, match="grams must be greater than 0"):
+        MealItem(food=chicken, grams=bad_grams)
