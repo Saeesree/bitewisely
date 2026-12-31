@@ -2,7 +2,12 @@ import pytest
 
 from bitewisely.food import Food, MealItem
 from bitewisely.nutrients import Nutrients
-from bitewisely.nutrition import amount_per_gram, meal_nutrients, nutrients_for_portion
+from bitewisely.nutrition import (
+    amount_per_gram,
+    food_from_label,
+    meal_nutrients,
+    nutrients_for_portion,
+)
 
 
 @pytest.fixture
@@ -90,3 +95,26 @@ def test_meal_nutrients_sums_multiple_items() -> None:
 def test_meal_nutrients_empty_list() -> None:
     total = meal_nutrients([])
     assert total == Nutrients(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
+
+def test_food_from_label():
+    per_serving = Nutrients(165.0, 23.0, 0.0, 3.6, 0.0, 0.0, 74.0)
+    chicken = food_from_label("chicken breast", 100.0, per_serving)
+    assert chicken.name == 'chicken breast'
+    assert chicken.serving_g == pytest.approx(100.0)
+    assert chicken.per_gram.kcal == pytest.approx(1.65)
+    assert chicken.per_gram.fat_g == pytest.approx(0.036)
+    assert chicken.per_gram.protein_g == pytest.approx(0.23)
+
+@pytest.mark.parametrize("bad_serving", [0.0, -1.0])
+def test_serving_size_food_from_label(bad_serving:float):
+    per_serving = Nutrients(165.0, 23.0, 0.0, 3.6, 0.0, 0.0, 74.0)
+    with pytest.raises(ValueError, match="serving size must be greater than 0"):
+        food_from_label("chicken breast", bad_serving, per_serving)
+
+@pytest.mark.parametrize("bad_name",  ["", " "])
+def test_empty_name_food_from_label(bad_name):
+    per_serving = Nutrients(165.0, 23.0, 0.0, 3.6, 0.0, 0.0, 74.0)
+    with pytest.raises(ValueError, match="Food name cannot be empty"):
+        food_from_label(bad_name, 100.0, per_serving)
+
+
