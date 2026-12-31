@@ -25,3 +25,14 @@ def meal_nutrients(items: list[MealItem]) -> Nutrients:
     for item in items:
         total = total + nutrients_for_portion(item.food, item.grams)
     return total
+
+def food_from_label(name: str, serving_g: float, per_serving: Nutrients) -> Food:
+    per_gram_values = {}
+    for field in fields(Nutrients):
+        per_gram_values[field.name] = amount_per_gram(serving_g, getattr(per_serving, field.name))
+
+    per_gram = Nutrients(**per_gram_values)
+
+    return Food(name=name, serving_g=serving_g, per_gram=per_gram)
+
+
